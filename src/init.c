@@ -1090,6 +1090,7 @@ void init_game(game *g)
 
 	/* Game is not simulated */
 	g->simulation = 0;
+	g->sim_who = 0;
 
 	/* Game is not a debug game */
 	g->debug_game = 0;
