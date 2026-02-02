@@ -335,7 +335,7 @@ void store_net(net *learn, int who)
 	}
 
 	/* Make space for new inputs */
-	learn->past_input[learn->num_past] = malloc(sizeof(double) *
+	learn->past_input[learn->num_past] = (double *)malloc(sizeof(double) *
 	                                            (learn->num_inputs + 1));
 
 	/* Copy inputs */

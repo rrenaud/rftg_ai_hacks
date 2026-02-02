@@ -96,7 +96,7 @@ int get_integer(int *dest, char *msg, unsigned int msg_len, char **msg_ptr)
  *
  * We advance the message pointer past the end of the string.
  */
-void put_string(char *ptr, char **msg)
+void put_string(const char *ptr, char **msg)
 {
 	/* Copy bytes */
 	while (1)

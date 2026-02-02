@@ -753,10 +753,10 @@ typedef struct card
 typedef struct expansion
 {
 	/* Full expansion name */
-	char* name;
+	const char* name;
 
 	/* Short expansion name */
-	char* short_name;
+	const char* short_name;
 
 	/* Logical order of expansion */
 	int display_order;
@@ -810,7 +810,7 @@ typedef struct decisions
 	void (*shutdown)(struct game *g, int who);
 
 	/* Private message */
-	void (*private_message)(struct game *g, int who, char *msg, char *tag);
+	void (*private_message)(struct game *g, int who, const char *msg, const char *tag);
 
 } decisions;
 
@@ -1114,13 +1114,13 @@ extern design library[AVAILABLE_DESIGN];
 extern expansion exp_info[MAX_EXPANSION];
 extern campaign *camp_library;
 extern int num_campaign;
-extern char *actname[MAX_ACTION * 2 - 1];
-extern char *plain_actname[MAX_ACTION + 1];
-extern char *good_printable[MAX_GOOD];
-extern char *goal_name[MAX_GOAL];
-extern char *search_name[MAX_SEARCH];
-extern char *player_labels[MAX_PLAYER];
-extern char *location_names[MAX_WHERE];
+extern const char *actname[MAX_ACTION * 2 - 1];
+extern const char *plain_actname[MAX_ACTION + 1];
+extern const char *good_printable[MAX_GOOD];
+extern const char *goal_name[MAX_GOAL];
+extern const char *search_name[MAX_SEARCH];
+extern const char *player_labels[MAX_PLAYER];
+extern const char *location_names[MAX_WHERE];
 extern decisions ai_func;
 extern decisions gui_func;
 
@@ -1132,9 +1132,9 @@ extern decisions gui_func;
 /*
  * External functions.
  */
-extern void display_error(char *msg);
-extern void message_add(game *g, char *msg);
-extern void message_add_formatted(game *g, char *msg, char *tag);
+extern void display_error(const char *msg);
+extern void message_add(game *g, const char *msg);
+extern void message_add_formatted(game *g, const char *msg, const char *tag);
 extern int goals_enabled(game *g);
 extern int takeovers_enabled(game *g);
 extern void auto_export(void);
@@ -1154,11 +1154,11 @@ extern int prestige_on_tile(game *g, int who);
 extern int first_draw(game *g);
 extern void move_card(game *g, int which, int who, int where);
 extern void move_start(game *g, int which, int who, int where);
-extern int draw_card(game *g, int who, char *reason);
-extern void draw_cards(game *g, int who, int num, char *reason);
+extern int draw_card(game *g, int who, const char *reason);
+extern void draw_cards(game *g, int who, int num, const char *reason);
 extern void start_prestige(game *g);
 extern void clear_temp(game *g);
-extern void gain_prestige(game *g, int who, int amt, char *reason);
+extern void gain_prestige(game *g, int who, int amt, const char *reason);
 extern void spend_prestige(game *g, int who, int amt);
 extern void check_prestige(game *g);
 extern int has_good(game *g, int who, int type);
@@ -1231,7 +1231,7 @@ extern void check_goals(game *g);
 extern int total_military(game *g, int who);
 extern int get_score_bonus(game *g, int who, int which);
 extern void score_game(game *g);
-extern char *action_name(int act);
+extern const char *action_name(int act);
 extern int start_callback(game *g, int who, int list[], int n, int special[],
                           int num_special);
 extern void start_chosen(game *g);

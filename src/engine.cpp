@@ -28,51 +28,19 @@
  */
 expansion exp_info[] =
 {
-	{
-		"Base game only", "Base", 0,
-		.max_players = 4,
-	},
-	{
-		"The Gathering Storm", "TGS", 1,
-		.max_players = 5,
-		.has_goals = 1,
-	},
-	{
-		"Rebel vs Imperium", "RvI", 6,
-		.max_players = 6,
-		.has_goals = 1,
-		.has_takeovers = 1,
-		.has_start_world_choice = 1,
-	},
-	{
-		"The Brink of War", "BoW", 2,
-		.max_players = 6,
-		.has_goals = 1,
-		.has_takeovers = 1,
-		.has_prestige = 1,
-		.has_start_world_choice = 1,
-	},
-	{
-		"Alien Artifacts", "AA", 3,
-		.max_players = 5,
-		.has_start_world_choice = 1,
-	},
-	{
-		"Xeno Invasion", "XI", 4,
-		.max_players = 5,
-		.has_start_world_choice = 1,
-	},
-	{
-		"Rebel vs Imperium only", "RvIo", 5,
-		.max_players = 5,
-		.has_takeovers = 1,
-	},
+	{ "Base game only", "Base", 0, 4, 0, 0, 0, 0 },
+	{ "The Gathering Storm", "TGS", 1, 5, 1, 0, 0, 0 },
+	{ "Rebel vs Imperium", "RvI", 6, 6, 1, 1, 0, 1 },
+	{ "The Brink of War", "BoW", 2, 6, 1, 1, 1, 1 },
+	{ "Alien Artifacts", "AA", 3, 5, 0, 0, 0, 1 },
+	{ "Xeno Invasion", "XI", 4, 5, 0, 0, 0, 1 },
+	{ "Rebel vs Imperium only", "RvIo", 5, 5, 0, 1, 0, 0 },
 };
 
 /*
  * Textual representation for number of players.
  */
-char *player_labels[MAX_PLAYER] =
+const char *player_labels[MAX_PLAYER] =
 {
 	"Two players",
 	"Three players",
@@ -85,7 +53,7 @@ char *player_labels[MAX_PLAYER] =
 /*
  * Textual representation for card locations.
  */
-char *location_names[MAX_WHERE] =
+const char *location_names[MAX_WHERE] =
 {
 	"Deck",
 	"Discard",
@@ -659,7 +627,7 @@ void move_start(game *g, int which, int owner, int where)
 /*
  * Draw a card from the deck.
  */
-int draw_card(game *g, int who, char *reason)
+int draw_card(game *g, int who, const char *reason)
 {
 	player *p_ptr;
 	card *c_ptr;
@@ -747,7 +715,7 @@ int draw_card(game *g, int who, char *reason)
 /*
  * Draw a number of cards, as in draw_card() above.
  */
-void draw_cards(game *g, int who, int num, char *reason)
+void draw_cards(game *g, int who, int num, const char *reason)
 {
 	int i;
 	char msg[1024];
@@ -770,7 +738,7 @@ void draw_cards(game *g, int who, int num, char *reason)
 /*
  * Give a player some prestige.
  */
-void gain_prestige(game *g, int who, int num, char *reason)
+void gain_prestige(game *g, int who, int num, const char *reason)
 {
 	player *p_ptr;
 	char msg[1024];
@@ -799,7 +767,7 @@ void gain_prestige(game *g, int who, int num, char *reason)
 /*
  * Give player VPs from the pool.
  */
-static void gain_vps(game *g, int who, int num, char *reason)
+static void gain_vps(game *g, int who, int num, const char *reason)
 {
 	char msg[1024];
 	player *p_ptr = &g->p[who];
@@ -1828,7 +1796,7 @@ static void discard_produce(game *g, int who, int world, int c_idx, int o_idx)
 /*
  * Names of Search categories.
  */
-char *search_name[MAX_SEARCH] =
+const char *search_name[MAX_SEARCH] =
 {
 	"development providing +1 or +2 Military",
 	"military windfall with 1 or 2 defense",
@@ -8666,7 +8634,7 @@ void trade_action(game *g, int who, int no_bonus, int phase_bonus)
  * Summarize rewards for a player and send message to game log.
  */
 static void log_rewards(game *g, int who, int cards, int vps, int prestige,
-                        char *adj, char *reason, char *tag)
+                        const char *adj, const char *reason, const char *tag)
 {
 	player *p_ptr = &g->p[who];
 	char msg[1024], text[1024];
@@ -9395,7 +9363,8 @@ int consume_hand_chosen(game *g, int who, int c_idx, int o_idx,
 	card *c_ptr;
 	power *o_ptr, prestige_bonus;
 	int i, vps, cards, prestige;
-	char msg[1024], *power_name;
+	char msg[1024];
+	const char *power_name;
 
 	/* Get player pointer */
 	p_ptr = &g->p[who];
@@ -12419,7 +12388,7 @@ static int check_goal_player(game *g, int goal, int who)
 /*
  * Printable good names (which start at cost/value 2).
  */
-char *good_printable[MAX_GOOD] =
+const char *good_printable[MAX_GOOD] =
 {
 	"",
 	"Any",
@@ -12432,7 +12401,7 @@ char *good_printable[MAX_GOOD] =
 /*
  * Goal names.
  */
-char *goal_name[MAX_GOAL] =
+const char *goal_name[MAX_GOAL] =
 {
 	"Galactic Standard of Living",
 	"System Diversity",
@@ -13494,7 +13463,7 @@ void begin_game(game *g)
 /*
  * Action names.
  */
-char *actname[MAX_ACTION * 2 - 1] =
+const char *actname[MAX_ACTION * 2 - 1] =
 {
 	"Search",
 	"Explore +5",
@@ -13520,7 +13489,7 @@ char *actname[MAX_ACTION * 2 - 1] =
 /*
  * Plain action names.
  */
-char *plain_actname[MAX_ACTION + 1] =
+const char *plain_actname[MAX_ACTION + 1] =
 {
 	"Search",
 	"Explore",
@@ -13538,7 +13507,7 @@ char *plain_actname[MAX_ACTION + 1] =
 /*
  * Return an action name.
  */
-char *action_name(int act)
+const char *action_name(int act)
 {
 	/* Check for no action */
 	if (act < 0) return "(none)";

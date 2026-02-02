@@ -30,7 +30,7 @@ int verbose = 0;
 /*
  * Print errors to standard output.
  */
-void display_error(char *msg)
+void display_error(const char *msg)
 {
 	/* Forward message */
 	printf("%s", msg);
@@ -39,7 +39,7 @@ void display_error(char *msg)
 /*
  * Print messages to standard output.
  */
-void message_add(game *g, char *msg)
+void message_add(game *g, const char *msg)
 {
 	/* Print if verbose flag set */
 	if (verbose) printf("%s", msg);
@@ -48,7 +48,7 @@ void message_add(game *g, char *msg)
 /*
  * Print messages to standard output.
  */
-void message_add_formatted(game *g, char *msg, char *tag)
+void message_add_formatted(game *g, const char *msg, const char *tag)
 {
 	/* Print without formatting */
 	message_add(g, msg);

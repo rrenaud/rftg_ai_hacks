@@ -1,6 +1,6 @@
 AC_PREREQ(2.61)
 AC_INIT([rftg], [0.9.5], [keldon@keldon.net])
-AC_CONFIG_SRCDIR([engine.c])
+AC_CONFIG_SRCDIR([engine.cpp])
 AC_CONFIG_HEADER(config.h)
 
 AC_CANONICAL_HOST
@@ -20,6 +20,7 @@ esac
 AM_INIT_AUTOMAKE([1.9])
 
 AC_PROG_CC
+AC_PROG_CXX
 
 AC_CHECK_LIB([m], [exp])
 

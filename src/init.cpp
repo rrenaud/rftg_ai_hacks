@@ -42,7 +42,7 @@ int num_campaign;
 /*
  * Names of campaign flags.
  */
-static char *camp_flags[] =
+static const char *camp_flags[] =
 {
 	"DRAW_EXTRA",
 	"DRAW_FOUR",
@@ -52,7 +52,7 @@ static char *camp_flags[] =
 /*
  * Names of card flags.
  */
-static char *flag_name[] =
+static const char *flag_name[] =
 {
 	"MILITARY",
 	"WINDFALL",
@@ -84,7 +84,7 @@ static char *flag_name[] =
 /*
  * Good names (which start at cost/value 2).
  */
-static char *good_name[] =
+static const char *good_name[] =
 {
 	"",
 	"ANY",
@@ -98,7 +98,7 @@ static char *good_name[] =
 /*
  * Special power flag names (by phase).
  */
-static char *power_name[6][64] =
+static const char *power_name[6][64] =
 {
 	/* No phase zero */
 	{
@@ -267,7 +267,7 @@ static char *power_name[6][64] =
 /*
  * Special victory point flags.
  */
-static char *vp_name[] =
+static const char *vp_name[] =
 {
 	"NOVELTY_PRODUCTION",
 	"RARE_PRODUCTION",

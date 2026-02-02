@@ -116,7 +116,7 @@ int player_us;
  */
 int restart_loop;
 
-static char *goal_description[MAX_GOAL] =
+static const char *goal_description[MAX_GOAL] =
 {
 	"First to have five VP chips",
 	"First to have worlds of all four kinds",
@@ -146,7 +146,7 @@ static char *goal_description[MAX_GOAL] =
 /*
  * Player names.
  */
-static char *player_names[MAX_PLAYER] =
+static const char *player_names[MAX_PLAYER] =
 {
 	"Blue",
 	"Red",
@@ -159,7 +159,7 @@ static char *player_names[MAX_PLAYER] =
 /*
  * Player color names.
  */
-static char *player_colors[MAX_PLAYER] =
+static const char *player_colors[MAX_PLAYER] =
 {
 	"#8888aa",
 	"#aa8888",
@@ -631,7 +631,7 @@ int is_round_boundary(int advanced, int *p)
 /*
  * Add text to the message buffer.
  */
-void message_add(game *g, char *msg)
+void message_add(game *g, const char *msg)
 {
 	GtkTextIter end_iter;
 	GtkTextBuffer *message_buffer;
@@ -654,7 +654,7 @@ void message_add(game *g, char *msg)
 /*
  * Add formatted text to the message buffer.
  */
-void message_add_formatted(game *g, char *msg, char *tag)
+void message_add_formatted(game *g, const char *msg, const char *tag)
 {
 	GtkTextIter end_iter;
 	GtkTextBuffer *message_buffer;
@@ -697,7 +697,7 @@ void message_add_formatted(game *g, char *msg, char *tag)
 /*
  * Add a private message to the message buffer.
  */
-void message_add_private(game *g, int who, char *msg, char *tag)
+void message_add_private(game *g, int who, const char *msg, const char *tag)
 {
 	/* Verify we are the correct player */
 	if (who == player_us)
@@ -710,7 +710,7 @@ void message_add_private(game *g, int who, char *msg, char *tag)
 /*
  * Handle an error dialog with a message.
  */
-void display_error(char *msg)
+void display_error(const char *msg)
 {
 	GtkWidget *alert;
 
@@ -2418,7 +2418,7 @@ void redraw_hand(void)
 				/* Add key handler for select all */
 				gtk_widget_add_accelerator(box, "key-select-all",
 				                           window_accel,
-				                           GDK_F12, 0, 0);
+				                           GDK_F12, (GdkModifierType)0, (GtkAccelFlags)0);
 
 				/* Connect key-select-all */
 				g_signal_connect(G_OBJECT(box), "key-select-all",
@@ -2428,7 +2428,7 @@ void redraw_hand(void)
 				/* Add key handler for deselect all */
 				gtk_widget_add_accelerator(box, "key-deselect-all",
 				                           window_accel,
-				                           GDK_F12, GDK_SHIFT_MASK, 0);
+				                           GDK_F12, GDK_SHIFT_MASK, (GtkAccelFlags)0);
 
 				/* Connect key-deselect-all */
 				g_signal_connect(G_OBJECT(box), "key-deselect-all",
@@ -2448,7 +2448,7 @@ void redraw_hand(void)
 				                           window_accel,
 				                           accel_keys[key_count],
 				                           accel_mods[key_count],
-				                           0);
+				                           (GtkAccelFlags)0);
 
 				/* Check if client is disconnected and enough numeric keys */
 				if (client_state == CS_DISCONN && key_count < 9)
@@ -2456,7 +2456,7 @@ void redraw_hand(void)
 					/* Add numeric key handler */
 					gtk_widget_add_accelerator(box, "key-signal",
 					                           window_accel,
-					                           GDK_1 + key_count, 0, 0);
+					                           GDK_1 + key_count, (GdkModifierType)0, (GtkAccelFlags)0);
 				}
 
 				/* Connect key-signal */
@@ -2656,7 +2656,7 @@ static void redraw_table_area(int who, GtkWidget *area)
 				                           window_accel,
 				                           accel_keys[key_count],
 				                           accel_mods[key_count],
-				                           0);
+				                           (GtkAccelFlags)0);
 
 				/* Check if client is disconnected and enough numeric keys */
 				if (client_state == CS_DISCONN && key_count < 9)
@@ -2664,7 +2664,7 @@ static void redraw_table_area(int who, GtkWidget *area)
 					/* Add numeric key handler */
 					gtk_widget_add_accelerator(box, "key-signal",
 					                           window_accel,
-					                           GDK_1 + key_count, 0, 0);
+					                           GDK_1 + key_count, (GdkModifierType)0, (GtkAccelFlags)0);
 				}
 
 				/* Connect key-signal */
@@ -6351,7 +6351,7 @@ static void gui_choose_action(game *g, int who, int action[2], int one)
 		gtk_widget_add_accelerator(action_toggle[i], "key-signal",
 		                           window_accel,
 		                           accel_keys[act_to_accel[i]],
-		                           accel_mods[act_to_accel[i]], 0);
+		                           accel_mods[act_to_accel[i]], (GtkAccelFlags)0);
 
 		/* Check if client is disconnected */
 		if (client_state == CS_DISCONN)
@@ -6361,7 +6361,7 @@ static void gui_choose_action(game *g, int who, int action[2], int one)
 
 			/* Add hander for numeric keypresses */
 			gtk_widget_add_accelerator(action_toggle[i], "key-signal",
-			                           window_accel, key++, 0, 0);
+			                           window_accel, key++, (GdkModifierType)0, (GtkAccelFlags)0);
 		}
 
 		/* Connect "clicked" signal */
@@ -6434,14 +6434,14 @@ static void gui_choose_action(game *g, int who, int action[2], int one)
 		gtk_widget_add_accelerator(prestige_toggle, "key-signal",
 		                           window_accel,
 		                           accel_keys[6],
-		                           accel_mods[6], 0);
+		                           accel_mods[6], (GtkAccelFlags)0);
 
 		/* Check if client is disconnected */
 		if (client_state == CS_DISCONN)
 		{
 			/* Add 'P' keypress */
 			gtk_widget_add_accelerator(prestige_toggle, "key-signal",
-			                           window_accel, GDK_p, 0, 0);
+			                           window_accel, GDK_p, (GdkModifierType)0, (GtkAccelFlags)0);
 		}
 
 		/* Connect "pointer enter" signal */
@@ -7557,11 +7557,11 @@ void add_combo_accelerators(GtkWidget *combo, int size)
 {
 	/* Add handler for keypresses */
 	gtk_widget_add_accelerator(combo, "key-signal", window_accel,
-		GDK_F12, 0, 0);
+		GDK_F12, (GdkModifierType)0, (GtkAccelFlags)0);
 	gtk_widget_add_accelerator(combo, "up-signal", window_accel,
-		GDK_Up, GDK_SHIFT_MASK, 0);
+		GDK_Up, GDK_SHIFT_MASK, (GtkAccelFlags)0);
 	gtk_widget_add_accelerator(combo, "down-signal", window_accel,
-		GDK_Down, GDK_SHIFT_MASK, 0);
+		GDK_Down, GDK_SHIFT_MASK, (GtkAccelFlags)0);
 
 	/* Connect key signals */
 	g_signal_connect(G_OBJECT(combo), "key-signal",
@@ -10432,7 +10432,7 @@ void reset_gui(void)
 		else
 		{
 			/* Set name */
-			real_game.p[i].name = player_names[i];
+			real_game.p[i].name = (char *)player_names[i];
 		}
 
 		/* Restore choice log */
@@ -11641,7 +11641,7 @@ static void gui_load_game(GtkMenuItem *menu_item, gpointer data)
 	game load_state;
 	GtkWidget *dialog;
 	char *fname;
-	char *header = GPOINTER_TO_INT(data) == RESTART_LOAD ?
+	const char *header = GPOINTER_TO_INT(data) == RESTART_LOAD ?
 	               "Load game" : "Replay game";
 	int i;
 
@@ -12141,7 +12141,7 @@ static void select_campaign(GtkMenuItem *menu_item, gpointer data)
 	                 G_CALLBACK(campaign_changed), (gpointer)ok_button);
 
 	/* Initialize description label */
-	campaign_changed(GTK_COMBO_BOX(combo), (gpointer)dialog);
+	campaign_changed(GTK_COMBO_BOX(combo), GTK_WIDGET(dialog));
 
 	/* Show all widgets */
 	gtk_widget_show_all(dialog);
@@ -13301,7 +13301,7 @@ static void render_player(GtkTreeViewColumn *col, GtkCellRenderer *cell,
                           GtkTreeModel *model, GtkTreeIter *iter,
                           gpointer data)
 {
-	char *name;
+	const char *name;
 	int i;
 
 	/* Get player number from model */
@@ -13332,7 +13332,7 @@ static void render_where(GtkTreeViewColumn *col, GtkCellRenderer *cell,
                          GtkTreeModel *model, GtkTreeIter *iter,
                          gpointer data)
 {
-	char *name;
+	const char *name;
 	int i;
 
 	/* Get location from model */
@@ -13540,7 +13540,7 @@ static void debug_card_dialog(GtkMenuItem *menu_item, gpointer data)
 	game_tampered |= TAMPERED_LOOK;
 
 	/* Create dialog box */
-	dialog = gtk_dialog_new_with_buttons("Debug", NULL, 0,
+	dialog = gtk_dialog_new_with_buttons("Debug", NULL, (GtkDialogFlags)0,
 	                                     GTK_STOCK_OK,
 	                                     GTK_RESPONSE_ACCEPT,
 	                                     GTK_STOCK_CANCEL,
@@ -13810,7 +13810,7 @@ static void gui_debug_choice(GtkMenuItem *menu_item, gpointer data)
 /*
  * Action names/action combination names.
  */
-static char *ai_debug_action[2][23] =
+static const char *ai_debug_action[2][23] =
 {
 	{
 		"Explore +5",
@@ -13872,7 +13872,7 @@ static void debug_ai_dialog(GtkMenuItem *menu_item, gpointer data)
 	int i, j;
 
 	/* Create dialog box */
-	dialog = gtk_dialog_new_with_buttons("Debug", NULL, 0,
+	dialog = gtk_dialog_new_with_buttons("Debug", NULL, (GtkDialogFlags)0,
 	                                     GTK_STOCK_OK,
 	                                     GTK_RESPONSE_ACCEPT, NULL);
 
@@ -14558,7 +14558,7 @@ int main(int argc, char *argv[])
 	gtk_widget_add_accelerator(new_item, "activate", window_accel,
 	                           'N', GDK_CONTROL_MASK, GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(new_parameters_item, "activate", window_accel,
-	                           'N', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'N', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(load_item, "activate", window_accel,
 	                           'L', GDK_CONTROL_MASK, GTK_ACCEL_VISIBLE);
@@ -14601,12 +14601,12 @@ int main(int argc, char *argv[])
 	gtk_widget_add_accelerator(undo_item, "activate", window_accel,
 	                           'Z', GDK_CONTROL_MASK, GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(undo_round_item, "activate", window_accel,
-	                           'Z', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'Z', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(redo_item, "activate", window_accel,
 	                           'Y', GDK_CONTROL_MASK, GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(redo_round_item, "activate", window_accel,
-	                           'Y', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'Y', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 
 	/* Add items to undo menu */
@@ -14629,10 +14629,10 @@ int main(int argc, char *argv[])
 	gtk_widget_add_accelerator(connect_item, "activate", window_accel,
 	                           'R', GDK_CONTROL_MASK, GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(disconnect_item, "activate", window_accel,
-	                           'D', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'D', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(resign_item, "activate", window_accel,
-	                           'R', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'R', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 
 	/* Add items to network menu */
@@ -14656,19 +14656,19 @@ int main(int argc, char *argv[])
 	gtk_widget_add_accelerator(debug_card_item, "activate", window_accel,
 	                           'D', GDK_CONTROL_MASK, GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(debug_shuffle_item, "activate", window_accel,
-	                           'S', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'S', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(debug_draw_item, "activate", window_accel,
-	                           'D', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'D', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(debug_vp_item, "activate", window_accel,
-	                           'V', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'V', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(debug_prestige_item, "activate", window_accel,
-	                           'P', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'P', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 	gtk_widget_add_accelerator(debug_rotate_item, "activate", window_accel,
-	                           'O', GDK_SHIFT_MASK | GDK_CONTROL_MASK,
+	                           'O', (GdkModifierType)(GDK_SHIFT_MASK | GDK_CONTROL_MASK),
 	                           GTK_ACCEL_VISIBLE);
 
 	/* Add items to debug menu */
@@ -15055,11 +15055,11 @@ int main(int argc, char *argv[])
 
 	/* Also attach Shift+Enter */
 	gtk_widget_add_accelerator(GTK_WIDGET(action_button), "clicked",
-	                           window_accel, GDK_Return, GDK_SHIFT_MASK, 0);
+	                           window_accel, GDK_Return, GDK_SHIFT_MASK, (GtkAccelFlags)0);
 
 	/* Also attach Shift+Space */
 	gtk_widget_add_accelerator(GTK_WIDGET(action_button), "clicked",
-	                           window_accel, GDK_space, GDK_SHIFT_MASK, 0);
+	                           window_accel, GDK_space, GDK_SHIFT_MASK, (GtkAccelFlags)0);
 
 	/* Set CAN_DEFAULT flag on action button */
 	GTK_WIDGET_SET_FLAGS(action_button, GTK_CAN_DEFAULT);
@@ -15232,7 +15232,7 @@ int main(int argc, char *argv[])
 
 	/* Add handler for keypresses */
 	gtk_widget_add_accelerator(create_button, "key-signal",
-	                           window_accel, GDK_r, GDK_CONTROL_MASK, 0);
+	                           window_accel, GDK_r, GDK_CONTROL_MASK, (GtkAccelFlags)0);
 
 	/* Connect key-signal */
 	g_signal_connect(G_OBJECT(create_button), "key-signal",
@@ -15247,7 +15247,7 @@ int main(int argc, char *argv[])
 
 	/* Add handler for keypresses */
 	gtk_widget_add_accelerator(join_button, "key-signal",
-	                           window_accel, GDK_j, GDK_CONTROL_MASK, 0);
+	                           window_accel, GDK_j, GDK_CONTROL_MASK, (GtkAccelFlags)0);
 
 	/* Connect key-signal */
 	g_signal_connect(G_OBJECT(join_button), "key-signal",
@@ -15262,7 +15262,7 @@ int main(int argc, char *argv[])
 
 	/* Add handler for keypresses */
 	gtk_widget_add_accelerator(leave_button, "key-signal",
-	                           window_accel, GDK_l, GDK_CONTROL_MASK, 0);
+	                           window_accel, GDK_l, GDK_CONTROL_MASK, (GtkAccelFlags)0);
 
 	/* Connect key-signal */
 	g_signal_connect(G_OBJECT(leave_button), "key-signal",
@@ -15277,7 +15277,7 @@ int main(int argc, char *argv[])
 
 	/* Add handler for keypresses */
 	gtk_widget_add_accelerator(kick_button, "key-signal",
-	                           window_accel, GDK_k, GDK_CONTROL_MASK, 0);
+	                           window_accel, GDK_k, GDK_CONTROL_MASK, (GtkAccelFlags)0);
 
 	/* Connect key-signal */
 	g_signal_connect(G_OBJECT(kick_button), "key-signal",
@@ -15292,7 +15292,7 @@ int main(int argc, char *argv[])
 
 	/* Add handler for keypresses */
 	gtk_widget_add_accelerator(addai_button, "key-signal",
-	                           window_accel, GDK_i, GDK_CONTROL_MASK, 0);
+	                           window_accel, GDK_i, GDK_CONTROL_MASK, (GtkAccelFlags)0);
 
 	/* Connect key-signal */
 	g_signal_connect(G_OBJECT(addai_button), "key-signal",
@@ -15307,7 +15307,7 @@ int main(int argc, char *argv[])
 
 	/* Add handler for keypresses */
 	gtk_widget_add_accelerator(start_button, "key-signal",
-	                           window_accel, GDK_s, GDK_CONTROL_MASK, 0);
+	                           window_accel, GDK_s, GDK_CONTROL_MASK, (GtkAccelFlags)0);
 
 	/* Connect key-signal */
 	g_signal_connect(G_OBJECT(start_button), "key-signal",

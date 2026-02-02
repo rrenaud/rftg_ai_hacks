@@ -1044,7 +1044,7 @@ static void db_save_results(int sid)
 /*
  * Saves a game message to the database.
  */
-static void db_save_message(int sid, int uid, char* txt, char* tag)
+static void db_save_message(int sid, int uid, const char* txt, const char* tag)
 {
 	char query[1024];
 	char etxt[1024], etag[1024];
@@ -1566,7 +1566,7 @@ static int session_uid(int sid, int uid)
 /*
  * Print errors to standard output.
  */
-void display_error(char *msg)
+void display_error(const char *msg)
 {
 	/* Forward message */
 	printf("%s", msg);
@@ -1575,7 +1575,7 @@ void display_error(char *msg)
 /*
  * Handle a game message.
  */
-void message_add(game *g, char *txt)
+void message_add(game *g, const char *txt)
 {
 	char msg[1024], *ptr = msg;
 
@@ -1598,7 +1598,7 @@ void message_add(game *g, char *txt)
 /*
  * Handle a formatted game message.
  */
-void message_add_formatted(game *g, char *txt, char *tag)
+void message_add_formatted(game *g, const char *txt, const char *tag)
 {
 	char msg[1024], *ptr = msg;
 
@@ -2827,7 +2827,7 @@ static void handle_prepare(int cid)
 /*
  * Send a private message to a client.
  */
-void server_private_message(game *g, int who, char *txt, char *tag)
+void server_private_message(game *g, int who, const char *txt, const char *tag)
 {
 	char msg[BUF_LEN], *ptr = msg;
 	int cid, uid;
@@ -4829,7 +4829,7 @@ int main(int argc, char *argv[])
 	fd_set readfds, writefds;
 	int listen_fd;
 	int i, n;
-	my_bool reconnect = 1;
+	bool reconnect = 1;
 	time_t last_housekeep = 0;
 	int port = 16309;
 	char *db = "rftg";

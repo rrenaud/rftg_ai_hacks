@@ -414,7 +414,8 @@ static void handle_open_game(char *ptr, int size)
 	int x, y, new_game = FALSE;
 	char buf[1024];
 	char *msg_buf = ptr;
-	char *cmp_key, *abbr;
+	char *cmp_key;
+	const char *abbr;
 	GtkTreeIter list_iter;
 
 	/* Skip header */
@@ -1469,7 +1470,7 @@ format_error:
  */
 static gboolean message_read(gpointer data)
 {
-	char *ptr = data;
+	char *ptr = (char *)data;
 	int type, size;
 	char *msg_buf = (char *) data;
 	char text[1024], format[1024], username[1024];

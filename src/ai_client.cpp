@@ -660,7 +660,7 @@ static void data_ready(void)
 /*
  * Print errors to standard output.
  */
-void display_error(char *msg)
+void display_error(const char *msg)
 {
 	/* Forward message */
 	printf("%s", msg);
@@ -669,14 +669,14 @@ void display_error(char *msg)
 /*
  * Handle a message.
  */
-void message_add(game *g, char *msg)
+void message_add(game *g, const char *msg)
 {
 }
 
 /*
  * Handle a formatted message.
  */
-void message_add_formatted(game *g, char *msg, char *tag)
+void message_add_formatted(game *g, const char *msg, const char *tag)
 {
 }
 

@@ -426,7 +426,8 @@ static void export_locations(FILE *fff, game *g, int who,
 {
 	int i;
 	card *c_ptr, *start_worlds[2];
-	char owner[1024], *location;
+	char owner[1024];
+	const char *location;
 
 	/* Check for start worlds passed */
 	if (g->cur_action == ACT_GAME_START)
