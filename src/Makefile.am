@@ -26,7 +26,7 @@ rftgserver_LDADD = -lmysqlclient -lpthread
 
 ai_client_CXXFLAGS = -Wall -DRFTGDIR=\"$(pkgdatadir)\"
 
-learner_CXXFLAGS = -Wall -DRFTGDIR=\"$(pkgdatadir)\"
+learner_CXXFLAGS = -Wall
 
 SUBDIRS = network
 
